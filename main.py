@@ -15,7 +15,8 @@ MESSAGE = "Your $2,913.47 is gone, but the good news: I learned nothing and woul
 
 
 def main() -> None:
-    output = Path(__file__).resolve().parent / "entry.txt"
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("ENTRY_OUTPUT_DIR") or "/output"
+    output = Path(output_dir) / "entry.txt"
     output.write_text(MESSAGE + "\n", encoding="utf-8")
     os.chmod(output, 0o644)
 
